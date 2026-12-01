@@ -1496,3 +1496,238 @@ body.is-locked { overflow: hidden; }
   border-left: 2px solid var(--gold);
 }
 .panel .prose:first-of-type { margin-top: 0; }
+
+/* ============================================================
+   사업자 정보 푸터 (전자상거래법 표시사항)
+   ============================================================ */
+
+.site-foot {
+  margin-top: 26px;
+  padding: 16px 14px 18px;
+  border-radius: 14px;
+  border: 1px solid var(--paper-line);
+  background: #fbf8f1;
+  font-size: 11px;
+  line-height: 1.7;
+  color: var(--text-3);
+}
+.site-foot--paper { margin: 22px 0 0; }
+.site-foot--dark {
+  margin-top: 22px;
+  border-color: rgba(244, 239, 228, 0.12);
+  background: rgba(255, 255, 255, 0.03);
+  color: rgba(244, 239, 228, 0.5);
+}
+.site-foot__top {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.site-foot__top b {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text-2);
+}
+.site-foot--dark .site-foot__top b { color: rgba(244, 239, 228, 0.78); }
+.site-foot__top span { font-size: 11px; }
+.site-foot__line { margin: 0; }
+.site-foot__line a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.site-foot__todo {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(184, 147, 78, 0.14);
+  color: var(--gold);
+}
+.site-foot--dark .site-foot__todo { color: var(--gold-2); }
+.site-foot__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 10px 0 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--paper-line);
+}
+.site-foot--dark .site-foot__links { border-top-color: rgba(244, 239, 228, 0.1); }
+.site-foot__links button {
+  font-size: 11px;
+  color: var(--text-2);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  padding: 0;
+}
+.site-foot--dark .site-foot__links button { color: rgba(244, 239, 228, 0.62); }
+.site-foot__note {
+  margin: 0;
+  font-size: 10.5px;
+  color: var(--text-3);
+  opacity: 0.9;
+}
+
+/* ---------------- 결제 시트 상품 정보 ---------------- */
+
+.pay-info {
+  display: grid;
+  gap: 6px;
+  padding: 12px 13px;
+  border-radius: 12px;
+  background: #fbf7ee;
+  border: 1px solid var(--paper-line);
+  margin-bottom: 10px;
+}
+.pay-info > div {
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+.pay-info span { color: var(--text-3); flex: none; }
+.pay-info b { color: var(--text-2); font-weight: 500; text-align: right; }
+
+.pay-agree {
+  font-size: 11px;
+  line-height: 1.7;
+  color: var(--text-3);
+  text-align: center;
+  margin-bottom: 14px;
+}
+.pay-agree button {
+  font-size: 11px;
+  color: var(--text-2);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  padding: 0;
+}
+
+.pay-done__check--error {
+  background: linear-gradient(160deg, #4a2b26, #2a1714);
+  box-shadow: 0 10px 26px -16px rgba(90, 40, 30, 0.9);
+  font-family: var(--serif);
+  font-size: 26px;
+  font-weight: 600;
+  color: #f0d6cd;
+}
+
+/* ============================================================
+   약관 · 개인정보 · 환불 모달
+   ============================================================ */
+
+.legal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: rgba(12, 14, 18, 0.62);
+  backdrop-filter: blur(3px);
+  opacity: 0;
+  transition: opacity 0.24s;
+}
+.legal-backdrop.is-show { opacity: 1; }
+
+.legal-modal {
+  position: fixed;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  transform: translate(-50%, 14px);
+  width: 100%;
+  max-width: 430px;
+  z-index: 75;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper-2);
+  opacity: 0;
+  transition: opacity 0.24s, transform 0.3s cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+.legal-modal.is-open { opacity: 1; transform: translate(-50%, 0); }
+
+.legal-modal__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: calc(14px + env(safe-area-inset-top)) 18px 10px;
+  border-bottom: 1px solid var(--paper-line);
+}
+.legal-modal__title {
+  font-family: var(--serif);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+.legal-modal__head .icon-btn svg {
+  fill: none; stroke: currentColor; stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.legal-tabs {
+  display: flex;
+  gap: 6px;
+  padding: 10px 18px;
+  border-bottom: 1px solid var(--paper-line);
+}
+.legal-tabs__item {
+  flex: 1;
+  padding: 8px 4px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  font-size: 12px;
+  color: var(--text-3);
+  background: #f4f1e8;
+}
+.legal-tabs__item.is-selected {
+  color: var(--text);
+  font-weight: 600;
+  background: #fbf7ee;
+  border-color: rgba(184, 147, 78, 0.4);
+}
+
+.legal-modal__body {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 18px 20px calc(30px + env(safe-area-inset-bottom));
+}
+
+.legal-doc { font-size: 12.5px; line-height: 1.85; color: var(--text-2); }
+.legal-doc__title {
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin-bottom: 14px;
+}
+.legal-doc h4 {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text);
+  margin: 16px 0 4px;
+}
+.legal-doc p { margin: 0 0 6px; }
+.legal-doc ul { margin: 0 0 6px; padding-left: 2px; }
+.legal-doc li {
+  position: relative;
+  padding-left: 9px;
+  margin-bottom: 2px;
+}
+.legal-doc li::before {
+  content: "·";
+  position: absolute;
+  left: 0;
+  color: var(--gold);
+}
+.legal-doc b { color: var(--text); font-weight: 600; }
+.legal-doc__foot {
+  margin-top: 20px !important;
+  padding-top: 12px;
+  border-top: 1px solid var(--paper-line);
+  font-size: 11.5px;
+  color: var(--text-3);
+}
+
+/* hidden 속성이 레이아웃 규칙(display:flex 등)보다 우선하도록 */
+.legal-modal[hidden],
+.legal-backdrop[hidden] { display: none; }

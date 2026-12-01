@@ -15,6 +15,8 @@
   var EL_COLOR = IN.EL_COLOR, EL_HANJA = IN.EL_HANJA, ELEMENTS = IN.ELEMENTS;
 
   var PRICE = 3900;
+  var ORDER_NAME = '2027 정미년 상세 재물운 리포트';
+  var PAYMENT = window.SajuPayment;
   var STORE_KEY = 'saju2027.state.v1';
 
   var state = {
@@ -39,6 +41,19 @@
     return String(s == null ? '' : s)
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  /* ---------------- 사업자 정보 푸터 ---------------- */
+
+  // 랜딩에 있는 사업자 정보 푸터(#businessFooter)를 결과·리포트 화면용으로 복제합니다.
+  // 사업자 정보 문자열은 index.html 한 곳에만 두고 여기서는 복제만 합니다.
+  function businessFooter() {
+    var base = $('#businessFooter');
+    if (!base) { return ''; }
+    var node = base.cloneNode(true);
+    node.removeAttribute('id');
+    node.className = 'site-foot site-foot--paper';
+    return node.outerHTML;
   }
 
   /* ---------------- 화면 전환 ---------------- */
@@ -348,7 +363,8 @@
         '<p>사주는 입춘과 절기 시각(한국천문연구원 월력요항 기준)으로 계산했습니다. ' +
         '태어난 시각을 모르는 경우 시주를 뺀 세 기둥으로 풀이합니다.</p>' +
         '<p>재미와 참고를 위한 풀이이며, 투자·의료·법률 판단의 근거가 아닙니다.</p>' +
-      '</footer>';
+      '</footer>' +
+      businessFooter();
 
     $('#resultBody').innerHTML = html;
 
@@ -477,7 +493,8 @@
         '정미년의 운은 2027년 2월 4일 입춘부터 2028년 2월 3일까지를 기준으로 나눴습니다.</p>' +
         '<p>재미와 참고를 위한 풀이이며, 투자·의료·법률 판단의 근거가 아닙니다.</p>' +
         '<button class="btn btn--ink" data-action="back-to-result">무료 결과 다시 보기</button>' +
-      '</footer>';
+      '</footer>' +
+      businessFooter();
 
     $('#reportBody').innerHTML = html;
     $('#paidBadge').textContent = '결제 완료';
@@ -492,13 +509,33 @@
 
   /* ---------------- 결제 시트 ---------------- */
 
-  var payState = { method: 'toss' };
+  var payState = { method: 'toss', busy: false };
 
-  var PAY_HINT = {
+  var PAY_HINT_DEMO = {
     toss: '토스 앱에서 결제를 승인하는 화면이 열립니다. (테스트)',
     kakao: '카카오톡으로 결제를 승인하는 화면이 열립니다. (테스트)',
     card: '카드 정보는 입력받지 않습니다. 버튼을 누르면 바로 완료됩니다. (테스트)'
   };
+  var PAY_HINT_LIVE = {
+    toss: '토스페이먼츠 결제창이 열립니다. 토스페이를 골라 결제를 진행해 주세요.',
+    kakao: '토스페이먼츠 결제창이 열립니다. 카카오페이를 골라 결제를 진행해 주세요.',
+    card: '토스페이먼츠 결제창에서 카드 정보를 입력하고 결제를 진행해 주세요.'
+  };
+
+  function isLivePay() { return !!(PAYMENT && PAYMENT.isLive()); }
+  function payHint(method) { return (isLivePay() ? PAY_HINT_LIVE : PAY_HINT_DEMO)[method] || PAY_HINT_DEMO.toss; }
+
+  // demo → 테스트 결제 안내(지금), live → 실결제 안내로 문구를 바꿉니다.
+  function applyPaymentMode() {
+    var live = isLivePay();
+    $$('[data-demo-only]').forEach(function (el) { el.hidden = live; });
+    var btn = $('#payConfirm');
+    if (btn) {
+      btn.textContent = live ? PRICE.toLocaleString('ko-KR') + '원 결제하기' : '테스트 결제 완료하기';
+    }
+    var hint = $('#payHint');
+    if (hint) { hint.textContent = payHint(payState.method); }
+  }
 
   function setPayMethod(method) {
     payState.method = method;
@@ -508,16 +545,18 @@
       b.setAttribute('aria-checked', on ? 'true' : 'false');
     });
     var hint = $('#payHint');
-    if (hint) { hint.textContent = PAY_HINT[method] || PAY_HINT.toss; }
+    if (hint) { hint.textContent = payHint(method); }
   }
 
   function openSheet() {
+    applyPaymentMode();
     setPayMethod(payState.method);
     $('#sheetBackdrop').hidden = false;
     $('#paySheet').hidden = false;
     $('#sheetCheckout').hidden = false;
     $('#sheetProcessing').hidden = true;
     $('#sheetDone').hidden = true;
+    $('#sheetError').hidden = true;
     document.body.classList.add('is-locked');
     requestAnimationFrame(function () {
       $('#sheetBackdrop').classList.add('is-show');
@@ -536,22 +575,139 @@
   }
 
   function confirmPay() {
+    if (payState.busy) { return; }
+    if (!PAYMENT) {
+      failPayment('결제 모듈을 불러오지 못했습니다. 페이지를 새로고침해 주세요.');
+      return;
+    }
+    payState.busy = true;
     $('#sheetCheckout').hidden = true;
+    $('#sheetDone').hidden = true;
+    $('#sheetError').hidden = true;
     $('#sheetProcessing').hidden = false;
+
+    PAYMENT.requestPayment({
+      amount: PRICE,
+      orderName: ORDER_NAME,
+      method: payState.method,
+      customerName: $('#nameInput').value.trim() || undefined
+    }).then(function (res) {
+      if (res && res.demo) {
+        // demo: 결제창 없이 바로 테스트 결제 체험 (기존 동작 유지)
+        setTimeout(function () {
+          payState.busy = false;
+          finishPayment();
+        }, 1600);
+        return;
+      }
+      // live: 인증을 마치면 successUrl 로 페이지가 이동하므로 보통 여기까지 오지 않습니다.
+      payState.busy = false;
+    }).catch(function (err) {
+      payState.busy = false;
+      failPayment((err && err.message) ? err.message : '결제를 시작하지 못했습니다. 잠시 후 다시 시도해 주세요.');
+    });
+  }
+
+  function finishPayment() {
+    $('#sheetProcessing').hidden = true;
+    $('#sheetDone').hidden = false;
     setTimeout(function () {
-      $('#sheetProcessing').hidden = true;
-      $('#sheetDone').hidden = false;
-      setTimeout(function () {
-        closeSheet();
-        state.paid = true;
-        saveState();
-        $('#resultDock').classList.remove('is-visible');
-        renderReport();
-        go('report');
-        // 잠금이 풀린 뒤 리포트 상단으로
-        setTimeout(function () { window.scrollTo({ top: 0, behavior: 'auto' }); }, 30);
-      }, 1100);
-    }, 1600);
+      closeSheet();
+      state.paid = true;
+      saveState();
+      $('#resultDock').classList.remove('is-visible');
+      renderReport();
+      go('report');
+      // 잠금이 풀린 뒤 리포트 상단으로
+      setTimeout(function () { window.scrollTo({ top: 0, behavior: 'auto' }); }, 30);
+    }, 1100);
+  }
+
+  function failPayment(msg) {
+    $('#sheetProcessing').hidden = true;
+    $('#sheetErrorMsg').textContent = msg;
+    $('#sheetError').hidden = false;
+  }
+
+  function retryPay() {
+    $('#sheetError').hidden = true;
+    $('#sheetCheckout').hidden = false;
+  }
+
+  /* ---------------- 토스페이먼츠 리다이렉트 복귀 (live 전용) ---------------- */
+
+  function handlePaymentReturn(ret) {
+    PAYMENT.clearRedirect();
+
+    if (ret.status === 'fail') {
+      go('landing');
+      toast(ret.message ? '결제가 취소되었습니다. (' + ret.message + ')' : '결제가 취소되었습니다.');
+      return;
+    }
+
+    // 결제 금액 조작 방지: 요청 금액과 돌아온 금액을 대조합니다.
+    if (ret.amount !== PRICE) {
+      go('landing');
+      toast('결제 금액이 일치하지 않아 승인을 진행하지 않았습니다. 고객센터로 문의해 주세요.');
+      return;
+    }
+
+    PAYMENT.confirmPayment(ret).then(function () {
+      var r = ENGINE.compute(readInput());
+      if (!r.ok) { go('landing'); return; }
+      state.result = r;
+      state.paid = true;
+      saveState();
+      renderReport();
+      go('report');
+      toast('결제가 완료되었습니다');
+    }).catch(function (err) {
+      go('landing');
+      toast((err && err.message) ? err.message : '결제 승인에 실패했습니다. 고객센터로 문의해 주세요.');
+    });
+  }
+
+  /* ---------------- 약관 모달 ---------------- */
+
+  function setLegalTab(doc) {
+    $$('[data-legal-tab]').forEach(function (b) {
+      var on = b.dataset.legalTab === doc;
+      b.classList.toggle('is-selected', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    $$('[data-legal-doc]').forEach(function (sec) {
+      sec.hidden = sec.dataset.legalDoc !== doc;
+    });
+    var body = $('#legalModalBody');
+    if (body) { body.scrollTop = 0; }
+  }
+
+  function openLegal(doc) {
+    var modal = $('#legalModal');
+    if (!modal) { return; }
+    setLegalTab(doc || 'terms');
+    $('#legalBackdrop').hidden = false;
+    modal.hidden = false;
+    requestAnimationFrame(function () {
+      $('#legalBackdrop').classList.add('is-show');
+      modal.classList.add('is-open');
+    });
+    document.body.classList.add('is-locked');
+  }
+
+  function closeLegal() {
+    var modal = $('#legalModal');
+    if (!modal || !modal.classList.contains('is-open')) { return; }
+    modal.classList.remove('is-open');
+    $('#legalBackdrop').classList.remove('is-show');
+    // 결제 시트에서 열었다면 시트가 아직 떠 있으므로 화면 잠금은 그대로 둡니다.
+    if (!$('#paySheet').classList.contains('is-open')) {
+      document.body.classList.remove('is-locked');
+    }
+    setTimeout(function () {
+      modal.hidden = true;
+      $('#legalBackdrop').hidden = true;
+    }, 300);
   }
 
   /* ---------------- 저장/복원 ---------------- */
@@ -636,7 +792,7 @@
 
   function bind() {
     document.addEventListener('click', function (e) {
-      var btn = e.target.closest('[data-action], [data-gender], [data-calendar], [data-hour], [data-method]');
+      var btn = e.target.closest('[data-action], [data-gender], [data-calendar], [data-hour], [data-method], [data-legal-tab]');
       if (!btn) { return; }
 
       if (btn.dataset.action) {
@@ -649,8 +805,16 @@
         }
         if (a === 'close-pay') { closeSheet(); }
         if (a === 'confirm-pay') { confirmPay(); }
+        if (a === 'retry-pay') { retryPay(); }
         if (a === 'copy') { copySummary(); }
         if (a === 'back-to-result') { go('result'); }
+        if (a === 'open-legal') { openLegal(btn.dataset.legal); }
+        if (a === 'close-legal') { closeLegal(); }
+        return;
+      }
+
+      if (btn.dataset.legalTab) {
+        setLegalTab(btn.dataset.legalTab);
         return;
       }
 
@@ -680,6 +844,7 @@
     });
 
     $('#sheetBackdrop').addEventListener('click', closeSheet);
+    $('#legalBackdrop').addEventListener('click', closeLegal);
 
     $('#sajuForm').addEventListener('submit', function (e) {
       e.preventDefault();
@@ -691,6 +856,7 @@
 
     document.addEventListener('keydown', function (e) {
       if (e.key !== 'Escape') { return; }
+      if ($('#legalModal').classList.contains('is-open')) { closeLegal(); return; }
       if ($('#paySheet').classList.contains('is-open')) { closeSheet(); }
     });
   }
@@ -713,9 +879,17 @@
     bind();
     setCalendar('solar');
     selectHour('none');
+    applyPaymentMode();
 
     // 지난번에 결제까지 마친 기록이 있으면 리포트로 바로 이어 준다.
     var wasPaid = restoreState();
+
+    // 토스페이먼츠 결제창에서 돌아온 경우 (live 전용)
+    var ret = PAYMENT ? PAYMENT.readRedirect() : null;
+    if (ret) {
+      handlePaymentReturn(ret);
+      return;
+    }
     if (wasPaid) {
       var r = ENGINE.compute(readInput());
       if (r.ok) {
