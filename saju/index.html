@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0d1118" />
+<title>2027 정미년 신년운세 · 재물과 사업운</title>
+<meta name="description" content="생년월일 하나로 보는 2027 정미년 재물·사업운. 무료 사주 풀이와 월별 돈 흐름, 상세 리포트." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230d1118'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle' fill='%23e8d9b5'%3E%E6%9C%AA%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- ============ 1. 랜딩 ============ -->
+  <section class="screen screen--landing is-active" id="screen-landing" aria-label="소개">
+    <div class="landing">
+      <div class="landing__glow" aria-hidden="true"></div>
+      <div class="landing__mark" aria-hidden="true">未</div>
+
+      <header class="landing__head">
+        <span class="brand">正未 <span class="brand__dot">·</span> 2027</span>
+        <span class="badge-soft">만세력 기준</span>
+      </header>
+
+      <div class="landing__body">
+        <p class="eyebrow eyebrow--gold">2027 丁未年 신년운세</p>
+        <h1 class="display">
+          돈이 들어오는 달,<br />
+          새는 달을<br />
+          미리 압니다
+        </h1>
+        <p class="landing__sub">
+          생년월일 하나로 보는 2027년 재물·사업운.<br />
+          내 사주 팔자와 올해 흐름을 먼저 무료로 확인하세요.
+        </p>
+
+        <ul class="landing__list">
+          <li><span class="dot"></span>내 사주 팔자와 오행 밸런스</li>
+          <li><span class="dot"></span>2027 정미년 재물운 한 줄 요약</li>
+          <li><span class="dot"></span>월별 돈의 흐름 미리보기</li>
+        </ul>
+
+        <p class="landing__note">
+          입춘 2027년 2월 4일부터 12개월,<br />
+          돈이 트이는 달과 지켜야 할 달을 짚어 드립니다.
+        </p>
+      </div>
+
+      <div class="landing__foot">
+        <button class="btn btn--gold btn--lg" data-action="start">
+          내 사주 무료로 보기
+        </button>
+        <p class="micro">무료 맛보기 · 상세 리포트 3,900원</p>
+        <p class="micro micro--dim">재미로 보는 풀이입니다. 투자·의료·법률 판단의 근거로 쓰지 마세요.</p>
+        <a class="landing__back" href="../">← 류온 티 타로로 돌아가기</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 2. 입력 ============ -->
+  <section class="screen screen--input" id="screen-input" aria-label="생년월일 입력">
+    <header class="topbar">
+      <button class="icon-btn" data-action="back" aria-label="뒤로">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+      </button>
+      <span class="topbar__title">사주 입력</span>
+      <span class="topbar__step">1 / 2</span>
+    </header>
+
+    <div class="page">
+      <div class="page__head">
+        <p class="eyebrow">STEP 1</p>
+        <h2 class="h2">사주를 알려주세요</h2>
+        <p class="page__desc">입력한 정보는 이 기기에서만 계산에 쓰입니다.</p>
+      </div>
+
+      <form id="sajuForm" novalidate>
+        <div class="card card--form">
+          <div class="field">
+            <label class="field__label" for="nameInput">이름 <span class="opt">선택</span></label>
+            <input class="input" id="nameInput" type="text" maxlength="12" placeholder="지은" autocomplete="name" />
+          </div>
+
+          <div class="field">
+            <span class="field__label">성별</span>
+            <div class="segmented" role="radiogroup" aria-label="성별">
+              <button type="button" class="segmented__item is-selected" role="radio" aria-checked="true" data-gender="female">여성</button>
+              <button type="button" class="segmented__item" role="radio" aria-checked="false" data-gender="male">남성</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="field__label">생년월일</span>
+            <div class="segmented segmented--sm" role="radiogroup" aria-label="달력 구분">
+              <button type="button" class="segmented__item is-selected" role="radio" aria-checked="true" data-calendar="solar">양력</button>
+              <button type="button" class="segmented__item" role="radio" aria-checked="false" data-calendar="lunar">음력</button>
+            </div>
+            <div class="date-row">
+              <div class="date-row__cell">
+                <input class="input input--date" id="yearInput" type="number" inputmode="numeric" placeholder="1993" min="1930" max="2026" aria-label="출생 연도" />
+                <span class="suffix">년</span>
+              </div>
+              <div class="date-row__cell">
+                <select class="input input--date" id="monthInput" aria-label="출생 월"></select>
+                <span class="suffix">월</span>
+              </div>
+              <div class="date-row__cell">
+                <select class="input input--date" id="dayInput" aria-label="출생 일"></select>
+                <span class="suffix">일</span>
+              </div>
+            </div>
+            <label class="check" id="leapWrap" hidden>
+              <input type="checkbox" id="leapInput" />
+              <span>윤달입니다</span>
+            </label>
+            <p class="hint" id="dateHint">음력으로 입력하면 양력으로 바꿔 계산합니다.</p>
+          </div>
+
+          <div class="field field--last">
+            <span class="field__label">태어난 시간 <span class="opt">모르면 '모름'</span></span>
+            <div class="hour-grid" id="hourGrid" role="radiogroup" aria-label="태어난 시간"></div>
+          </div>
+        </div>
+
+        <p class="form-error" id="formError" role="alert" hidden></p>
+
+        <button class="btn btn--ink btn--lg" type="submit" id="submitBtn">사주 풀기</button>
+        <p class="micro micro--dim center">사주는 입춘과 절기 시각을 기준으로 계산합니다.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ 3. 분석 중 ============ -->
+  <section class="screen screen--loading" id="screen-loading" aria-label="분석 중" aria-live="polite">
+    <div class="loading">
+      <div class="loading__ring" aria-hidden="true"><span></span></div>
+      <p class="loading__text" id="loadingText">만세력과 대조하고 있어요</p>
+      <p class="loading__sub">정미년 세운 · 12개월 흐름 계산</p>
+    </div>
+  </section>
+
+  <!-- ============ 4. 무료 결과 ============ -->
+  <section class="screen screen--result" id="screen-result" aria-label="무료 결과">
+    <header class="topbar topbar--paper">
+      <button class="icon-btn" data-action="back-to-input" aria-label="입력으로 돌아가기">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+      </button>
+      <span class="topbar__title">2027 정미년</span>
+      <button class="icon-btn" data-action="copy" aria-label="결과 요약 복사">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h9v9H9zM6 15H4V4h11v2" /></svg>
+      </button>
+    </header>
+    <div class="page" id="resultBody"></div>
+  </section>
+
+  <!-- ============ 5. 상세 리포트 ============ -->
+  <section class="screen screen--report" id="screen-report" aria-label="상세 리포트">
+    <header class="topbar topbar--paper">
+      <button class="icon-btn" data-action="back-to-result" aria-label="무료 결과로">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+      </button>
+      <span class="topbar__title">상세 리포트</span>
+      <span class="badge-paid" id="paidBadge">결제 완료</span>
+    </header>
+    <div class="page" id="reportBody"></div>
+  </section>
+
+  <div class="cta-dock" id="resultDock">
+    <div class="cta-dock__meta">
+      <span class="cta-dock__price">3,900<span>원</span></span>
+      <span class="cta-dock__desc">상세 리포트 전체 보기</span>
+    </div>
+    <button class="btn btn--gold" data-action="pay">결제하고 열기</button>
+  </div>
+
+</div>
+
+<!-- ============ 결제 시트 ============ -->
+<div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
+<div class="sheet" id="paySheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+  <div class="sheet__handle" aria-hidden="true"></div>
+
+  <div class="sheet__view" id="sheetCheckout">
+    <h3 class="sheet__title" id="sheetTitle">2027 정미년 상세 리포트</h3>
+    <p class="sheet__sub">한 번 결제로 전체 리포트를 계속 볼 수 있습니다.</p>
+
+    <ul class="sheet__list">
+      <li><b>①</b> 월별 돈 들어오는 달 · 나가는 달</li>
+      <li><b>②</b> 사업 / 이직 / 투자 타이밍</li>
+      <li><b>③</b> 2027년 피해야 할 달과 개운법</li>
+    </ul>
+
+    <div class="pay-methods" role="radiogroup" aria-label="결제 수단">
+      <button type="button" class="pay-method is-selected" role="radio" aria-checked="true" data-method="toss">
+        <span class="pay-method__logo pay-method__logo--toss">toss</span>
+        <span>토스페이</span>
+      </button>
+      <button type="button" class="pay-method" role="radio" aria-checked="false" data-method="kakao">
+        <span class="pay-method__logo pay-method__logo--kakao">K</span>
+        <span>카카오페이</span>
+      </button>
+      <button type="button" class="pay-method" role="radio" aria-checked="false" data-method="card">
+        <span class="pay-method__logo pay-method__logo--card">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.5" /><path d="M2 10h20" /></svg>
+        </span>
+        <span>신용카드</span>
+      </button>
+    </div>
+
+    <p class="pay-hint" id="payHint">토스 앱에서 결제를 승인하는 화면이 열립니다. (테스트)</p>
+
+    <div class="pay-summary">
+      <span>결제 금액</span>
+      <strong>3,900원</strong>
+    </div>
+
+    <p class="pay-notice">
+      <b>테스트 결제입니다.</b> 실제 금액은 청구되지 않으며, 결제 정보를 입력받지 않습니다.
+    </p>
+
+    <button class="btn btn--gold btn--lg" id="payConfirm" data-action="confirm-pay">
+      테스트 결제 완료하기
+    </button>
+    <button class="btn btn--ghost" data-action="close-pay">다음에 할게요</button>
+  </div>
+
+  <div class="sheet__view" id="sheetProcessing" hidden>
+    <div class="pay-processing">
+      <div class="loading__ring loading__ring--sm" aria-hidden="true"><span></span></div>
+      <p class="loading__text">결제를 확인하고 있어요</p>
+    </div>
+  </div>
+
+  <div class="sheet__view" id="sheetDone" hidden>
+    <div class="pay-done">
+      <div class="pay-done__check" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" /></svg>
+      </div>
+      <h3 class="sheet__title">결제가 완료되었습니다</h3>
+      <p class="sheet__sub">잠겨 있던 리포트를 열어 드릴게요.</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="calendar-data.js"></script>
+<script src="saju-engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

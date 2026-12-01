@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>류온 티 타로 · 오늘의 차 운세</title>
+<meta name="description" content="타로 카드 한 장으로 오늘의 운세와 딱 맞는 류온의 차를 찾아보세요. 류온 행궁동점 · 오늘의 차 운세.">
+<meta name="theme-color" content="#F5F0E6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F8F2E4'/%3E%3Cpath d='M16 6c-5 5-7 8-7 11 0 4 3 7 7 7s7-3 7-7c0-3-2-6-7-11z' fill='%2328402F'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- 상단 브랜드 바 -->
+  <header class="topbar">
+    <div class="topbar__mark" aria-hidden="true">
+      <svg viewBox="0 0 40 40" width="26" height="26">
+        <circle cx="20" cy="20" r="19" fill="none" stroke="#B0894A" stroke-opacity=".55"/>
+        <path d="M20 8c-6 6-9 9-9 12.5C11 25 15 28 20 28s9-3 9-7.5C29 17 26 14 20 8z" fill="#28402F" fill-opacity=".85"/>
+        <path d="M20 12v12" stroke="#EFE7D7" stroke-opacity=".55" stroke-width=".8"/>
+      </svg>
+    </div>
+    <div class="topbar__word">
+      <span class="topbar__ko">류온</span>
+      <span class="topbar__en">RYUON</span>
+    </div>
+    <div class="topbar__place">행궁동 · 티 살롱</div>
+  </header>
+
+  <main id="stage">
+
+    <!-- ① 랜딩 -->
+    <section id="screen-landing" class="screen is-active" aria-labelledby="landingTitle">
+      <div class="landing">
+        <div class="landing__art" aria-hidden="true">
+          <svg viewBox="0 0 240 240" width="100%" height="100%">
+            <circle cx="120" cy="120" r="112" fill="#B0894A" fill-opacity=".05"/>
+            <circle cx="120" cy="118" r="94" fill="none" stroke="#B0894A" stroke-opacity=".2" stroke-width=".7"/>
+            <g stroke="#B0894A" stroke-opacity=".35" stroke-width=".7">
+              <path d="M120 12v9"/><path d="M120 210v9"/>
+              <path d="M18 118h9"/><path d="M222 118h9"/>
+              <path d="M46 44l6 6"/><path d="M194 44l-6 6"/>
+              <path d="M46 192l6-6"/><path d="M194 192l-6-6"/>
+            </g>
+            <path d="M62 196V148a58 58 0 0 1 116 0v48" fill="#FDF9F0" fill-opacity=".55" stroke="#B0894A" stroke-opacity=".45" stroke-width=".9"/>
+            <path d="M68 196V150a52 52 0 0 1 104 0v46" fill="none" stroke="#B0894A" stroke-opacity=".16" stroke-width=".7"/>
+            <g fill="none" stroke="#3A5641" stroke-opacity=".35" stroke-width=".9">
+              <path d="M52 196c-8-12-10-24-7-36"/><path d="M188 196c8-12 10-24 7-36"/>
+            </g>
+            <path d="M47 174c-5-6-5-15 0-20 5 5 5 14 0 20z" fill="#3A5641" fill-opacity=".33"/>
+            <path d="M193 174c5-6 5-15 0-20-5 5-5 14 0 20z" fill="#3A5641" fill-opacity=".33"/>
+            <circle cx="120" cy="112" r="44" fill="#B0894A" fill-opacity=".07"/>
+            <circle cx="120" cy="112" r="44" fill="none" stroke="#B0894A" stroke-opacity=".28" stroke-width=".7"/>
+            <path d="M128 84a17 17 0 1 0 12 30 14 14 0 0 1-12-30z" fill="#B0894A" fill-opacity=".34"/>
+            <g stroke="#B0894A" stroke-opacity=".3" stroke-width=".7">
+              <path d="M120 62v-8"/><path d="M96 74l-6-6"/><path d="M144 74l6-6"/>
+            </g>
+            <path d="M96 158h48" stroke="#28402F" stroke-opacity=".6" stroke-width="1"/>
+            <path d="M98 158h44l-6 16a20 20 0 0 1-32 0z" fill="#28402F" fill-opacity=".86"/>
+            <path d="M142 162c10 2 10 11 0 13" fill="none" stroke="#28402F" stroke-opacity=".6" stroke-width="1.4"/>
+            <path d="M92 182c12 7 44 7 56 0" fill="none" stroke="#28402F" stroke-opacity=".45" stroke-width="1.1"/>
+            <path d="M108 150c-4-8 4-11 0-18" fill="none" stroke="#28402F" stroke-opacity=".28" stroke-width=".9"/>
+            <path d="M120 148c-4-9 4-12 0-20" fill="none" stroke="#28402F" stroke-opacity=".34" stroke-width=".9"/>
+            <path d="M132 150c-4-8 4-11 0-18" fill="none" stroke="#28402F" stroke-opacity=".28" stroke-width=".9"/>
+            <path d="M52 196h136" stroke="#B0894A" stroke-opacity=".3" stroke-width=".8"/>
+            <g fill="#B0894A" fill-opacity=".35">
+              <circle cx="112" cy="208" r="1.2"/><circle cx="120" cy="208" r="1.7"/><circle cx="128" cy="208" r="1.2"/>
+            </g>
+          </svg>
+        </div>
+
+        <p class="eyebrow">TEA TAROT · 오늘의 차 운세</p>
+        <h1 id="landingTitle" class="landing__title">오늘, 당신의 기운에<br>맞는 한 잔</h1>
+        <p class="landing__lede">타로 카드 한 장으로 오늘의 운세와<br>딱 맞는 류온의 차를 찾아보세요</p>
+
+        <button id="startBtn" class="btn btn--primary" type="button">
+          오늘의 티 타로 뽑기
+        </button>
+
+        <p class="landing__note">
+          카드는 하루에 몇 번이든 다시 뽑을 수 있어요.<br>
+          마음에 걸리는 질문 하나를 떠올리면 더 잘 맞습니다.
+        </p>
+      </div>
+
+      <footer class="place">
+        <p class="place__name">류온 행궁동점</p>
+        <p class="place__addr">수원시 팔달구 창룡대로7번길 16 · 수원천 앞</p>
+        <button class="ownerlink" type="button" id="openEditorLanding">메뉴 편집 · 사장님용</button>
+      </footer>
+    </section>
+
+    <!-- ② 테마 선택 + 카드 펼침 -->
+    <section id="screen-pick" class="screen" aria-labelledby="pickTitle">
+      <div class="pick">
+        <p class="eyebrow">STEP 01 · 오늘의 물음</p>
+        <h2 id="pickTitle" class="pick__title">지금 마음에 걸리는 것은</h2>
+        <p class="pick__lede">하나를 골라도 좋고, 고르지 않아도 괜찮아요.</p>
+
+        <div class="themes" id="themes" role="group" aria-label="오늘의 고민 테마 선택">
+          <!-- JS -->
+        </div>
+
+        <p class="eyebrow eyebrow--center">STEP 02 · 카드 한 장</p>
+        <p class="pick__hint" id="pickHint">숨을 한 번 고르고, 끌리는 카드를 눌러 주세요.</p>
+
+        <div class="fan" id="fan" aria-label="타로 카드 다섯 장">
+          <!-- JS -->
+        </div>
+
+        <p class="pick__foot">뒤집힌 카드는 오늘의 기운과 어울리는 류온의 차 한 잔을 알려 줍니다.</p>
+      </div>
+    </section>
+
+    <!-- ③ 결과 -->
+    <section id="screen-result" class="screen" aria-labelledby="resultTitle">
+      <div id="resultBody"><!-- JS --></div>
+    </section>
+
+    <!-- ④ 사장님 메뉴 편집 -->
+    <section id="screen-editor" class="screen" aria-labelledby="editorTitle">
+      <div class="editor">
+        <div class="editor__head">
+          <div>
+            <p class="eyebrow">OWNER · 메뉴 편집</p>
+            <h2 class="editor__title" id="editorTitle">티 타로 메뉴 관리</h2>
+          </div>
+          <button type="button" class="editor__close" id="editorClose" aria-label="편집 닫기">닫기</button>
+        </div>
+        <p class="editor__note">
+          여기서 고친 메뉴·가격·페어링이 카드 결과에 그대로 쓰입니다.<br>
+          저장하면 이 기기 브라우저에 보관되고, 손님 화면에는 저장된 내용이 보입니다.
+        </p>
+        <div class="editor__list" id="editorList"><!-- JS --></div>
+        <button class="btn btn--ghost btn--sm editor__add" type="button" id="addCardBtn">＋ 새 메뉴(타로 카드) 추가</button>
+
+        <div class="editor__actions">
+          <button class="btn btn--primary" type="button" id="editorSave">저장하고 닫기</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="editorReset">기본 메뉴(26.11.24 플레이스 기준)로 되돌리기</button>
+        </div>
+        <p class="editor__src">기본값 · 네이버 플레이스 등록 메뉴 2026.11.24 · 숨긴 카드는 카드 뽑기에 나오지 않습니다.</p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- 인스타 공유 카드 모달 -->
+<div class="modal" id="shareModal" role="dialog" aria-modal="true" aria-labelledby="shareTitle" hidden>
+  <div class="modal__scrim" data-close="share"></div>
+  <div class="modal__panel">
+    <div class="modal__head">
+      <p class="eyebrow" id="shareTitle">STORY CARD · 9:16</p>
+      <button class="modal__x" type="button" data-close="share" aria-label="닫기">✕</button>
+    </div>
+    <div class="story-wrap">
+      <div class="story" id="storyCard"><!-- JS --></div>
+    </div>
+    <div class="modal__actions">
+      <button class="btn btn--primary btn--sm" type="button" id="saveStoryBtn">이미지로 저장</button>
+      <button class="btn btn--ghost btn--sm" type="button" data-close="share">닫기</button>
+    </div>
+    <p class="modal__note">저장한 이미지를 인스타그램 스토리에 올려 보세요.<br>이미지를 길게 눌러 저장할 수도 있습니다.</p>
+  </div>
+</div>
+
+<!-- 2027 정미년 배너는 ./saju/ 페이지로 바로 이동합니다 -->
+
+<div id="storyCanvasHold" aria-hidden="true" style="position:fixed;left:-9999px;top:0;width:1px;height:1px;overflow:hidden"></div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="deck.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
